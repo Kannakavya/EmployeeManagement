@@ -1,0 +1,33 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Delete Employee</title>
+</head>
+<body>
+
+    <h1>Delete Employee</h1>
+
+    <p>
+        Are you sure you want to delete
+        {{ employee.first_name }} {{ employee.last_name }}?
+    </p>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <button type="submit">
+            Yes, Delete
+        </button>
+
+    </form>
+
+    <br>
+
+    <a href="{% url 'employee_list' %}">
+        Cancel
+    </a>
+
+</body>
+</html>

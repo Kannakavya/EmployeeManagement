@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Details</title>
+</head>
+<body>
+
+    <h1>Employee Details</h1>
+
+    <a href="{% url 'home' %}">Home</a> |
+    <a href="{% url 'register' %}">Add Employee</a>
+
+    <br><br>
+
+    <!-- SEARCH EMPLOYEE -->
+    <form method="GET" action="{% url 'employee_list' %}">
+
+        <input
+            type="text"
+            name="search"
+            placeholder="Search name, email or department"
+            value="{{ search_query }}"
+        >
+
+        <button type="submit">Search</button>
+
+        <a href="{% url 'employee_list' %}">Clear</a>
+
+    </form>
+
+    <br>
+
+    <!-- EMPLOYEE TABLE -->
+    <table border="1" cellpadding="10">
+
+        <tr>
+            <th>ID</th>
+            <th>First Name</th>
+            <th>Last Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Gender</th>
+            <th>Department</th>
+            <th>Salary</th>
+            <th>Actions</th>
+        </tr>
+
+        {% for emp in employees %}
+
+        <tr>
+            <td>{{ emp.emp_id }}</td>
+            <td>{{ emp.first_name }}</td>
+            <td>{{ emp.last_name }}</td>
+            <td>{{ emp.email }}</td>
+            <td>{{ emp.phone }}</td>
+            <td>{{ emp.gender }}</td>
+            <td>{{ emp.department }}</td>
+            <td>{{ emp.salary }}</td>
+
+            <td>
+                <a href="{% url 'update_employee' emp.emp_id %}">Edit</a>
+                |
+                <a href="{% url 'delete_employee' emp.emp_id %}">Delete</a>
+            </td>
+        </tr>
+
+        {% empty %}
+
+        <tr>
+            <td colspan="9">No employees found.</td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</body>
+</html>

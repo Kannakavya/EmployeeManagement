@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Update Employee</title>
+</head>
+<body>
+
+    <h1>Update Employee Details</h1>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        First Name:
+        <input type="text"
+               name="first_name"
+               value="{{ employee.first_name }}"
+               required>
+        <br><br>
+
+        Last Name:
+        <input type="text"
+               name="last_name"
+               value="{{ employee.last_name }}"
+               required>
+        <br><br>
+
+        Email:
+        <input type="email"
+               name="email"
+               value="{{ employee.email }}"
+               required>
+        <br><br>
+
+        Phone:
+        <input type="text"
+               name="phone"
+               value="{{ employee.phone }}"
+               required>
+        <br><br>
+
+        Gender:
+        <select name="gender" required>
+            <option value="Male"
+                {% if employee.gender == 'Male' %}selected{% endif %}>
+                Male
+            </option>
+
+            <option value="Female"
+                {% if employee.gender == 'Female' %}selected{% endif %}>
+                Female
+            </option>
+
+            <option value="Other"
+                {% if employee.gender == 'Other' %}selected{% endif %}>
+                Other
+            </option>
+        </select>
+
+        <br><br>
+
+        Department:
+        <input type="text"
+               name="department"
+               value="{{ employee.department }}"
+               required>
+        <br><br>
+
+        Salary:
+        <input type="number"
+               name="salary"
+               step="0.01"
+               value="{{ employee.salary }}"
+               required>
+
+        <br><br>
+
+        <button type="submit">
+            Update Employee
+        </button>
+
+    </form>
+
+    <br>
+
+    <a href="{% url 'employee_list' %}">
+        Back to Employee List
+    </a>
+
+</body>
+</html>
